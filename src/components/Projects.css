@@ -2,7 +2,7 @@
 .project-card-container {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  height: 100%;
 }
 
 .project-card-thumbnail {
@@ -32,6 +32,22 @@
 
 .project-card-thumbnail:hover .project-card-image {
   transform: scale(1.05);
+}
+
+.project-card-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  /* ซ่อนสระบนของบรรทัดที่ 3 ที่ล้นขึ้นมา */
+  clip-path: inset(0 0 0.12em);
+}
+
+/* จองพื้นที่ชื่อ 2 บรรทัดเมื่อการ์ดเรียงหลายคอลัมน์ เพื่อให้เนื้อหาตรงแนวกัน */
+@media (min-width: 768px) {
+  .project-card-title {
+    min-height: 2lh;
+  }
 }
 
 .project-card-description {

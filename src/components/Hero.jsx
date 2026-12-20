@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone } from 'lucide-react';
+import { ArrowRight, FileText, Mail, Phone } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import { profileData } from '../data/profile';
 import { useLanguage } from '../context/LanguageContext';
@@ -13,7 +13,7 @@ export default function Hero() {
     <section id="home" className="relative min-h-screen pt-32 pb-20 flex items-center justify-center overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center flex flex-col items-center">
         {/* Intro Greeting */}
-        <div className="text-base sm:text-lg font-semibold text-secondary-readable mb-4 tracking-wide uppercase">
+        <div className="text-base sm:text-lg font-semibold text-secondary-readable mb-4">
           {t('hero.greeting')}
         </div>
 
@@ -39,19 +39,36 @@ export default function Hero() {
 
         {/* Subtitle / Role & Affiliation */}
         <div className="max-w-5xl mx-auto mb-4 flex flex-col items-center">
-          <h2 className="text-lg sm:text-2xl font-bold text-title-readable leading-relaxed text-center">
+          <h2 className="text-xl sm:text-2xl font-semibold text-title-readable leading-relaxed text-center">
             {getLocalized(profileData.title)}
           </h2>
-          <p className="mt-2 text-xs sm:text-sm md:text-base text-secondary-readable font-medium text-center whitespace-normal sm:whitespace-nowrap">
+          <p className="mt-2 text-base text-secondary-readable leading-relaxed text-center text-balance">
             {t('hero.affiliation')}
           </p>
         </div>
 
         {/* Short Bio / Motto */}
         <div className="max-w-2xl mx-auto mb-8 flex justify-center">
-          <p className="text-sm sm:text-base text-secondary-readable font-medium text-center">
+          <p className="text-base text-muted-readable leading-relaxed text-center text-balance">
             {getLocalized(profileData.shortBio)}
           </p>
+        </div>
+
+        {/* Primary Actions */}
+        <div className="mb-6 w-full max-w-xs sm:max-w-none flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+          <a href="#projects" className="btn-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+            <span>{t('hero.viewProjects')}</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
+          <a
+            href={profileData.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
+          >
+            <FileText className="w-4 h-4 text-[#A78BFA]" />
+            <span>{t('hero.downloadResume')}</span>
+          </a>
         </div>
 
         {/* Social & Contact Direct Links */}

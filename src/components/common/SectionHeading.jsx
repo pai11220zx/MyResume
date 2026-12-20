@@ -4,7 +4,7 @@ export default function SectionHeading({
   tag,
   title,
   description,
-  className = "mb-16",
+  className = "mb-12",
   align = "center"
 }) {
   const isLeft = align === 'left';
@@ -16,18 +16,18 @@ export default function SectionHeading({
   return (
     <div className={`flex flex-col ${containerAlign} ${className}`}>
       {tag && (
-        <span className="text-xs font-bold text-[#8B5CF6] uppercase tracking-wider mb-2">
+        <span className="text-sm font-semibold text-[#A78BFA] uppercase tracking-wider mb-2">
           {tag}
         </span>
       )}
       {/* Clean Solid Section Title */}
-      <h2 className={`text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight text-title-readable mb-2 ${textAlign}`}>
+      <h2 className={`text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight text-title-readable ${textAlign}`}>
         {title}
       </h2>
 
       {/* Section Description */}
       {description && (
-        <p className={`mt-2 max-w-2xl text-sm sm:text-base text-[#E2E8F0] font-medium text-secondary-readable ${textAlign}`}>
+        <p className={`mt-3 max-w-2xl text-base text-[#E2E8F0] leading-relaxed text-secondary-readable ${textAlign}`}>
           {description}
         </p>
       )}

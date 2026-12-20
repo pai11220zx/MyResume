@@ -62,7 +62,7 @@ export default function Projects() {
         />
 
         {/* Minimalist Editorial Projects Grid (9 per page) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mt-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
           {currentProjects.map((project, index) => (
             <ProjectCard
               key={project.id}
@@ -93,7 +93,7 @@ export default function Projects() {
                   key={pageNum}
                   type="button"
                   onClick={() => handlePageChange(pageNum)}
-                  className={`w-10 h-10 rounded-xl text-sm font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] flex items-center justify-center ${
+                  className={`w-11 h-11 rounded-xl text-sm font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] flex items-center justify-center ${
                     currentPage === pageNum
                       ? 'bg-[#8B5CF6] text-white shadow-lg shadow-[#8B5CF6]/30 border border-[#8B5CF6]'
                       : 'bg-[#0F1117]/80 border border-[#272A33] text-[#94A3B8] hover:text-white hover:border-[#8B5CF6]/40'

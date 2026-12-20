@@ -9,7 +9,7 @@ import IconBox from './common/IconBox';
 import Toast from './common/Toast';
 
 export default function Contact() {
-  const { language, t, getLocalized } = useLanguage();
+  const { t, getLocalized } = useLanguage();
   const [copiedKey, setCopiedKey] = useState(null);
   const [toastMessage, setToastMessage] = useState(null);
 
@@ -65,7 +65,7 @@ export default function Contact() {
       key: 'github',
       icon: GithubIcon,
       label: 'GitHub Profile',
-      value: profileData.socialLinks.github,
+      value: profileData.socialLinks.github.replace('https://', ''),
       href: profileData.socialLinks.github,
       isExternal: true,
       allowCopy: false,
@@ -82,7 +82,7 @@ export default function Contact() {
         />
 
         {/* Minimalist Editorial Contact Information Grid */}
-        <div className="max-w-4xl mx-auto mt-12 grid grid-cols-1 sm:grid-cols-2 gap-8">
+        <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
           {contactChannels.map((item, idx) => {
             const isCopied = copiedKey === item.key;
 
@@ -95,11 +95,11 @@ export default function Contact() {
                 transition={{ duration: 0.4, delay: idx * 0.08 }}
                 className="border-b border-[#272A33]/30 pb-4"
               >
-                <div className="flex items-start justify-between gap-3 py-2 group transition-all">
-                  <div className="flex items-start gap-4 min-w-0">
+                <div className="flex items-center justify-between gap-3 py-2 group transition-all">
+                  <div className="flex items-center gap-3 sm:gap-4 min-w-0">
                     <IconBox icon={item.icon} size="md" />
                     <div className="min-w-0">
-                      <span className="text-xs text-[#8B5CF6] uppercase tracking-wider font-bold block mb-1">
+                      <span className="text-sm text-muted-readable block mb-0.5">
                         {item.label}
                       </span>
                       {item.href ? (
@@ -107,12 +107,12 @@ export default function Contact() {
                           href={item.href}
                           target={item.isExternal ? '_blank' : undefined}
                           rel={item.isExternal ? 'noopener noreferrer' : undefined}
-                          className="text-sm sm:text-base font-bold text-white group-hover:text-[#8B5CF6] transition-colors break-words text-secondary-readable hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] rounded"
+                          className="text-[15px] sm:text-base font-semibold text-white group-hover:text-[#A78BFA] transition-colors [overflow-wrap:anywhere] text-secondary-readable hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] rounded"
                         >
                           {item.value}
                         </a>
                       ) : (
-                        <span className="text-sm sm:text-base font-bold text-white group-hover:text-[#8B5CF6] transition-colors break-words text-secondary-readable">
+                        <span className="text-[15px] sm:text-base font-semibold text-white group-hover:text-[#A78BFA] transition-colors [overflow-wrap:anywhere] text-secondary-readable">
                           {item.value}
                         </span>
                       )}
@@ -123,7 +123,7 @@ export default function Contact() {
                     <button
                       type="button"
                       onClick={(e) => handleCopy(e, item.copyText, item.key, item.copySuccessMsg)}
-                      className={`p-2 rounded-xl border transition-all shrink-0 cursor-pointer flex items-center gap-1.5 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] ${
+                      className={`min-w-[44px] h-11 sm:px-3 rounded-xl border transition-all shrink-0 cursor-pointer flex items-center justify-center gap-1.5 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] ${
                         isCopied
                           ? 'bg-[#8B5CF6]/20 border-[#8B5CF6] text-[#8B5CF6]'
                           : 'bg-[#0F1117] border-[#272A33] text-[#94A3B8] hover:text-white hover:border-[#8B5CF6]/50'
@@ -134,12 +134,12 @@ export default function Contact() {
                       {isCopied ? (
                         <>
                           <Check className="w-3.5 h-3.5 text-[#8B5CF6]" />
-                          <span className="hidden sm:inline text-[11px]">{t('contact.copiedBtn')}</span>
+                          <span className="hidden sm:inline text-xs">{t('contact.copiedBtn')}</span>
                         </>
                       ) : (
                         <>
                           <Copy className="w-3.5 h-3.5" />
-                          <span className="hidden sm:inline text-[11px]">{t('contact.copyBtn')}</span>
+                          <span className="hidden sm:inline text-xs">{t('contact.copyBtn')}</span>
                         </>
                       )}
                     </button>

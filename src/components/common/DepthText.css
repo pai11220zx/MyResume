@@ -31,6 +31,12 @@
   text-rendering: geometricPrecision;
 }
 
+/* สระและวรรณยุกต์ไทยซ้อนกันเมื่อบีบช่องไฟมากเกินไป */
+:lang(th) .depth-text__layer,
+:lang(th) .depth-text__face {
+  letter-spacing: -0.01em;
+}
+
 .depth-text__layer {
   position: absolute;
   inset: 0;

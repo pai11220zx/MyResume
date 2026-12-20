@@ -46,3 +46,19 @@
   background-color: rgba(15, 17, 23, 0.3);
   border: 1px solid rgba(39, 42, 51, 0.4);
 }
+
+/* มือถือแนวนอน: ลดส่วนหัวและส่วนท้าย เพื่อเหลือพื้นที่ให้อ่านเนื้อหา */
+@media (max-height: 500px) {
+  .project-modal-dialog .project-modal-banner {
+    height: 4.5rem;
+  }
+
+  .project-modal-dialog .project-modal-banner h2 {
+    padding-right: 3.5rem;
+    font-size: 1.125rem;
+  }
+
+  .project-modal-dialog .project-modal-footer {
+    padding-block: 0.5rem;
+  }
+}

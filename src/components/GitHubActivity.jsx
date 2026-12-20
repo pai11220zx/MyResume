@@ -118,11 +118,11 @@ export default function GitHubActivity() {
                   <GithubIcon className="w-8 h-8" />
                 </div>
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <h3 className="text-xl font-bold text-white text-title-readable">Purachet Aoborm</h3>
                     <Badge variant="accent" size="sm">@664244132</Badge>
                   </div>
-                  <p className="text-xs sm:text-sm text-secondary-readable mt-1">
+                  <p className="text-sm sm:text-base text-secondary-readable mt-1">
                     {language === 'en' ? 'Computer Science & Software Developer | PBRU' : 'นักศึกษาวิทยาการคอมพิวเตอร์ & ผู้พัฒนาซอฟต์แวร์ | มรภ.เพชรบุรี'}
                   </p>
                 </div>
@@ -145,10 +145,10 @@ export default function GitHubActivity() {
                 <div key={stat.label} className="space-y-1">
                   <div className="flex items-center gap-2 text-[#8B5CF6]">
                     <stat.icon className="w-4 h-4" />
-                    <span className="text-xs font-semibold text-muted-readable">{stat.label}</span>
+                    <span className="text-sm font-medium text-muted-readable">{stat.label}</span>
                   </div>
                   <div className="text-lg font-bold text-white text-title-readable">{stat.value}</div>
-                  <p className="text-xs text-secondary-readable leading-relaxed">{stat.sub}</p>
+                  <p className="text-sm text-secondary-readable leading-relaxed">{stat.sub}</p>
                 </div>
               ))}
             </div>
@@ -161,12 +161,9 @@ export default function GitHubActivity() {
                 <FolderGit2 className="w-5 h-5 text-[#8B5CF6]" />
                 <span>{t('github.topReposTitle')}</span>
               </h4>
-              <span className="text-xs text-muted-readable font-medium">
-                {t('github.statsProjects')}
-              </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
               {topRepositories.map((repo, idx) => (
                 <motion.a
                   key={repo.name}
@@ -183,18 +180,14 @@ export default function GitHubActivity() {
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <FolderGit2 className="w-4 h-4 text-[#8B5CF6] shrink-0" />
-                        <span className="text-sm sm:text-base font-bold text-white group-hover:text-[#8B5CF6] transition-colors font-mono">
+                        <span className="text-base font-bold text-white group-hover:text-[#A78BFA] transition-colors font-mono">
                           {repo.name}
                         </span>
                       </div>
                       <ArrowUpRight className="w-4 h-4 text-[#94A3B8] group-hover:text-[#8B5CF6] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
                     </div>
 
-                    <h5 className="text-xs sm:text-sm font-semibold text-white/90 text-title-readable">
-                      {getLocalized(repo.title)}
-                    </h5>
-
-                    <p className="text-xs text-secondary-readable leading-relaxed">
+                    <p className="text-sm sm:text-base text-secondary-readable leading-relaxed">
                       {getLocalized(repo.description)}
                     </p>
                   </div>
@@ -202,14 +195,12 @@ export default function GitHubActivity() {
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
                     <div className="flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: repo.langColor }} />
-                      <span className="text-xs text-muted-readable font-medium">{repo.language}</span>
+                      <span className="text-sm text-muted-readable">{repo.language}</span>
                     </div>
 
-                    <div className="flex flex-wrap gap-1">
+                    <div className="flex flex-wrap gap-2">
                       {repo.tags.slice(0, 3).map((tag) => (
-                        <span key={tag} className="text-[10px] px-2 py-0.5 rounded-md bg-[#171A21] border border-[#272A33] text-[#CBD5E1]">
-                          {tag}
-                        </span>
+                        <Badge key={tag}>{tag}</Badge>
                       ))}
                     </div>
                   </div>

@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState, useCallback } from 'react';
+import React, { useRef, useEffect, useCallback } from 'react';
 import './GooeyNav.css';
 
 const GooeyNav = ({
@@ -9,14 +9,13 @@ const GooeyNav = ({
   particleR = 80,
   timeVariance = 200,
   colors = [1, 2, 3, 1, 4],
-  initialActiveIndex = 0,
+  activeIndex = 0,
   onItemClick
 }) => {
   const containerRef = useRef(null);
   const navRef = useRef(null);
   const filterRef = useRef(null);
   const textRef = useRef(null);
-  const [activeIndex, setActiveIndex] = useState(initialActiveIndex);
 
   const noise = (n = 1) => n / 2 - Math.random() * n;
 
@@ -104,7 +103,6 @@ const GooeyNav = ({
     const liEl = e.currentTarget;
     if (activeIndex === index) return;
 
-    setActiveIndex(index);
     if (onItemClick) {
       onItemClick(item, index);
     }
@@ -119,16 +117,6 @@ const GooeyNav = ({
         makeParticles(filterRef.current);
       }
     });
-  };
-
-  const handleKeyDown = (e, index, item) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      const liEl = e.currentTarget.parentElement;
-      if (liEl) {
-        handleClick({ currentTarget: liEl }, index, item);
-      }
-    }
   };
 
   useEffect(() => {
@@ -162,8 +150,7 @@ const GooeyNav = ({
             >
               <a
                 href={item.href}
-                tabIndex={0}
-                onKeyDown={e => handleKeyDown(e, index, item)}
+                aria-current={activeIndex === index ? 'true' : undefined}
               >
                 {item.label}
               </a>

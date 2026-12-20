@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, FileText, Code, Languages } from 'lucide-react';
+import { Menu, X, FileText, Code } from 'lucide-react';
 import { profileData } from '../data/profile';
+import { sectionIds, desktopSectionIds } from '../data/navigation';
 import { useLanguage } from '../context/LanguageContext';
 import GooeyNav from './common/GooeyNav';
 import IconBox from './common/IconBox';
@@ -12,40 +13,31 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
-  const navItems = [
-    { label: t('nav.home'), href: '#home' },
-    { label: t('nav.about'), href: '#about' },
-    { label: t('nav.skills'), href: '#skills' },
-    { label: t('nav.projects'), href: '#projects' },
-    { label: t('nav.experience'), href: '#experience' },
-    { label: t('nav.education'), href: '#education' },
-    { label: t('nav.contact'), href: '#contact' },
-  ];
+  const navItems = desktopSectionIds.map((id) => ({ label: t(`nav.${id}`), href: `#${id}` }));
+
+  // Section ที่ไม่มีในเมนูเดสก์ท็อป จะไฮไลต์รายการก่อนหน้าที่ใกล้ที่สุด
+  const activeOrder = sectionIds.indexOf(activeSection);
+  const activeNavIndex = desktopSectionIds.filter((id) => sectionIds.indexOf(id) <= activeOrder).length - 1;
 
   useEffect(() => {
     let ticking = false;
 
+    const updateActiveSection = () => {
+      setIsScrolled(window.scrollY > 20);
+
+      const isPageEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      const marker = window.innerHeight * 0.35;
+      const passed = sectionIds.filter((id) => {
+        const el = document.getElementById(id);
+        return el && el.getBoundingClientRect().top <= marker;
+      });
+      setActiveSection(isPageEnd ? sectionIds[sectionIds.length - 1] : passed[passed.length - 1] || 'home');
+      ticking = false;
+    };
+
     const handleScroll = () => {
       if (!ticking) {
-        window.requestAnimationFrame(() => {
-          setIsScrolled(window.scrollY > 20);
-
-          const sections = navItems.map((item) => item.href.substring(1));
-          const scrollPos = window.scrollY + 200;
-
-          for (const section of sections) {
-            const el = document.getElementById(section);
-            if (el) {
-              const top = el.offsetTop;
-              const height = el.offsetHeight;
-              if (scrollPos >= top && scrollPos < top + height) {
-                setActiveSection(section);
-                break;
-              }
-            }
-          }
-          ticking = false;
-        });
+        window.requestAnimationFrame(updateActiveSection);
         ticking = true;
       }
     };
@@ -53,7 +45,16 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [language]);
+  }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
 
   return (
     <header
@@ -77,10 +78,11 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Gooey Navigation */}
-        <div className="hidden md:flex items-center">
+        <div className="hidden lg:flex items-center">
           <GooeyNav
-            key={language}
             items={navItems}
+            activeIndex={activeNavIndex}
+            onItemClick={(item) => setActiveSection(item.href.substring(1))}
             particleCount={6}
             particleDistances={[50, 10]}
             animationTime={500}
@@ -89,7 +91,7 @@ export default function Navbar() {
         </div>
 
         {/* Desktop Language Switcher & Resume CTA */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           {/* Language Toggle Button */}
           <div
             className="flex items-center p-1 rounded-xl border border-[#8B5CF6]/40 bg-transparent hover:border-[#8B5CF6] transition-all duration-300 backdrop-blur-sm"
@@ -99,7 +101,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setLanguage('th')}
-              className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all duration-300 cursor-pointer ${
+              className={`min-w-[36px] h-8 px-2 text-xs font-bold rounded-lg transition-all duration-300 cursor-pointer ${
                 language === 'th'
                   ? 'bg-[#8B5CF6] text-white'
                   : 'text-[#94A3B8] hover:text-white hover:bg-[#8B5CF6]/10'
@@ -112,7 +114,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setLanguage('en')}
-              className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all duration-300 cursor-pointer ${
+              className={`min-w-[36px] h-8 px-2 text-xs font-bold rounded-lg transition-all duration-300 cursor-pointer ${
                 language === 'en'
                   ? 'bg-[#8B5CF6] text-white'
                   : 'text-[#94A3B8] hover:text-white hover:bg-[#8B5CF6]/10'
@@ -128,7 +130,7 @@ export default function Navbar() {
             href={profileData.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2.5 py-2.5 px-5 rounded-xl text-sm font-bold text-white bg-transparent hover:bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 hover:border-[#8B5CF6] transition-all duration-300 hover:shadow-[0_0_25px_rgba(139,92,246,0.5)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
+            className="group inline-flex items-center gap-2.5 py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-transparent hover:bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 hover:border-[#8B5CF6] transition-all duration-300 hover:shadow-[0_0_25px_rgba(139,92,246,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
           >
             <FileText className="w-4 h-4 text-[#8B5CF6] group-hover:scale-110 transition-transform" />
             <span>RESUME</span>
@@ -136,7 +138,7 @@ export default function Navbar() {
         </div>
 
         {/* Mobile menu and language toggle */}
-        <div className="flex md:hidden items-center gap-2">
+        <div className="flex lg:hidden items-center gap-2">
           {/* Mobile Language Switcher */}
           <div
             className="flex items-center p-0.5 rounded-lg border border-[#8B5CF6]/40 bg-transparent"
@@ -146,7 +148,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setLanguage('th')}
-              className={`px-2 py-0.5 text-xs font-bold rounded-md transition-all ${
+              className={`min-w-[40px] h-9 px-2 text-sm font-bold rounded-md transition-all ${
                 language === 'th' ? 'bg-[#8B5CF6] text-white' : 'text-[#94A3B8] hover:text-white'
               }`}
             >
@@ -155,7 +157,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setLanguage('en')}
-              className={`px-2 py-0.5 text-xs font-bold rounded-md transition-all ${
+              className={`min-w-[40px] h-9 px-2 text-sm font-bold rounded-md transition-all ${
                 language === 'en' ? 'bg-[#8B5CF6] text-white' : 'text-[#94A3B8] hover:text-white'
               }`}
             >
@@ -166,7 +168,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-xl bg-[#171A21]/80 border border-[#272A33] text-white hover:text-[#8B5CF6] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
+            className="w-11 h-11 flex items-center justify-center rounded-xl bg-[#171A21]/80 border border-[#272A33] text-white hover:text-[#8B5CF6] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
             aria-label="Toggle Navigation Menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -183,24 +185,31 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden bg-[#0F1117]/95 border-b border-[#272A33] backdrop-blur-xl overflow-hidden"
+            className="lg:hidden bg-[#0F1117]/95 border-b border-[#272A33] backdrop-blur-xl overflow-hidden"
           >
-            <div className="px-4 pt-3 pb-6 space-y-2">
-              {navItems.map((item) => (
+            <nav
+              aria-label="Mobile Navigation"
+              data-lenis-prevent="true"
+              className="max-w-7xl mx-auto px-4 sm:px-6 pt-3 pb-6 max-h-[calc(100dvh-4.5rem)] overflow-y-auto"
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
+              {sectionIds.map((id) => (
                 <a
-                  key={item.href}
-                  href={item.href}
+                  key={id}
+                  href={`#${id}`}
+                  aria-current={activeSection === id ? 'true' : undefined}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`block px-4 py-2.5 rounded-xl text-base font-medium transition-colors ${
-                    activeSection === item.href.substring(1)
-                      ? 'bg-[#8B5CF6]/15 text-[#8B5CF6] font-bold'
+                  className={`flex items-center min-h-[44px] px-4 rounded-xl text-base font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8B5CF6] transition-colors ${
+                    activeSection === id
+                      ? 'bg-[#8B5CF6]/15 text-[#A78BFA] font-semibold'
                       : 'text-[#E2E8F0] hover:bg-[#171A21] hover:text-white'
                   }`}
                 >
-                  {item.label}
+                  {t(`nav.${id}`)}
                 </a>
               ))}
-              <div className="pt-2">
+              </div>
+              <div className="pt-4">
                 <a
                   href={profileData.resumeUrl}
                   target="_blank"
@@ -208,10 +217,10 @@ export default function Navbar() {
                   className="btn-primary w-full py-3 text-sm font-semibold"
                 >
                   <FileText className="w-4 h-4" />
-                  <span>{t('hero.resume')} (PDF)</span>
+                  <span>{t('hero.downloadResume')}</span>
                 </a>
               </div>
-            </div>
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>

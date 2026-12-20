@@ -28,13 +28,13 @@ export default function Toast({
           animate={{ opacity: 1, y: 0, scale: 1, x: '-50%' }}
           exit={{ opacity: 0, y: -30, scale: 0.9, x: '-50%' }}
           transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-          className="toast-notice-wrapper px-5 py-3.5 rounded-2xl bg-[#090B10]/95 border border-[#8B5CF6] text-white toast-notice-card flex items-center gap-3.5 min-w-[320px] max-w-[90vw] sm:max-w-md pointer-events-auto"
+          className="toast-notice-wrapper px-5 py-3.5 rounded-2xl bg-[#090B10]/95 border border-[#8B5CF6] text-white toast-notice-card flex items-center gap-3.5 min-w-[min(320px,90vw)] max-w-[90vw] sm:max-w-md pointer-events-auto"
         >
           <div className="w-9 h-9 rounded-xl bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 flex items-center justify-center text-[#8B5CF6] shrink-0 shadow-inner">
             <Info className="w-5 h-5" />
           </div>
           <div className="flex-1 pr-2">
-            <div className="text-[11px] font-semibold tracking-wider uppercase text-[#8B5CF6]">{title}</div>
+            <div className="text-xs font-semibold tracking-wider uppercase text-[#8B5CF6]">{title}</div>
             <div className="text-sm font-medium text-[#F8FAFC] leading-snug">{message}</div>
           </div>
           <button

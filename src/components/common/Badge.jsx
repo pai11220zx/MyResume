@@ -7,15 +7,15 @@ export default function Badge({
   className = ''
 }) {
   const variants = {
-    default: 'bg-[#0F1117] text-[#A1A1AA] border-[#272A33]',
-    accent: 'bg-[#8B5CF6]/10 text-[#8B5CF6] border-[#8B5CF6]/20',
+    default: 'bg-[#0F1117] text-[#CBD5E1] border-[#272A33]',
+    accent: 'bg-[#8B5CF6]/10 text-[#A78BFA] border-[#8B5CF6]/20',
     success: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
     warning: 'bg-amber-500/10 text-amber-400 border-amber-500/20'
   };
 
   const sizes = {
-    sm: 'px-2.5 py-0.5 text-[11px]',
-    md: 'px-3 py-1 text-xs'
+    sm: 'px-2.5 py-1 text-xs',
+    md: 'px-3 py-1 text-sm'
   };
 
   return (

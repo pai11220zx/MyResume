@@ -1,10 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Award, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { activitiesData } from '../data/activities';
 import { useLanguage } from '../context/LanguageContext';
 import SectionHeading from './common/SectionHeading';
-import Badge from './common/Badge';
+import EntryHeader from './common/EntryHeader';
 
 export default function Activities() {
   const { t, getLocalized } = useLanguage();
@@ -18,7 +18,7 @@ export default function Activities() {
           description={t('activities.description')}
         />
 
-        <div className={`mx-auto ${activitiesData.length === 1 ? 'max-w-2xl' : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl'}`}>
+        <div className={`mx-auto ${activitiesData.length === 1 ? 'max-w-4xl' : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl'}`}>
           {activitiesData.map((act, index) => (
             <motion.div
               key={`${getLocalized(act.title)}-${act.date}`}
@@ -29,15 +29,12 @@ export default function Activities() {
               className="flex flex-col justify-between space-y-4 group"
             >
               <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <Badge variant="accent">{act.date}</Badge>
-                  <span className="text-xs text-muted-readable font-semibold">{getLocalized(act.organization)}</span>
-                </div>
-                <h3 className="text-base sm:text-lg font-bold text-white flex items-center gap-2 group-hover:text-[#8B5CF6] transition-colors text-title-readable">
-                  <Award className="w-4 h-4 text-[#8B5CF6] shrink-0" />
-                  <span>{getLocalized(act.title)}</span>
-                </h3>
-                <p className="text-xs sm:text-sm text-secondary-readable font-normal leading-relaxed">
+                <EntryHeader
+                  title={getLocalized(act.title)}
+                  subtitle={getLocalized(act.organization)}
+                  period={act.date}
+                />
+                <p className="text-base text-secondary-readable leading-relaxed">
                   {getLocalized(act.description)}
                 </p>
               </div>
@@ -54,9 +51,11 @@ export default function Activities() {
                     <img
                       src={act.image}
                       alt={getLocalized(act.title)}
+                      width={act.imageWidth}
+                      height={act.imageHeight}
                       loading="lazy"
                       decoding="async"
-                      className={`w-full ${activitiesData.length === 1 ? 'h-64 sm:h-80' : 'h-48 sm:h-52'} object-cover object-top group-hover/img:scale-105 transition-transform duration-300`}
+                      className={`w-full ${activitiesData.length === 1 ? 'h-auto' : 'h-48 sm:h-52'} object-cover object-top group-hover/img:scale-105 transition-transform duration-300`}
                     />
                     <div className="absolute inset-0 bg-[#0F1117]/40 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center">
                       <span className="px-3 py-1.5 rounded-lg bg-[#0F1117]/95 text-xs font-semibold text-white border border-[#8B5CF6]/40 flex items-center gap-1.5 shadow-lg">

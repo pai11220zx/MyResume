@@ -18,7 +18,7 @@ export default function About() {
         />
 
         {/* Deep Dive: Bio, Career Objective & Language Skills */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mt-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column: Bio & Career Objective */}
           <div className="lg:col-span-7 space-y-8 text-secondary-readable leading-relaxed">
             <div className="space-y-3">
@@ -26,11 +26,11 @@ export default function About() {
                 <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-title-readable">
                   {getLocalized(profileData.name)}
                 </h3>
-                <Badge variant="default" className="text-xs">
+                <Badge variant="default" size="md">
                   {t('about.year4')}
                 </Badge>
               </div>
-              <p className="text-sm sm:text-base text-secondary-readable leading-relaxed font-normal">
+              <p className="text-base text-secondary-readable leading-relaxed font-normal">
                 {t('about.bioFull')}
               </p>
             </div>
@@ -41,19 +41,19 @@ export default function About() {
                 <Briefcase className="w-4 h-4 text-[#8B5CF6]" />
                 <span>{t('about.careerObjectiveTitle')}</span>
               </div>
-              <p className="text-sm sm:text-base text-[#F8FAFC] leading-relaxed font-medium text-secondary-readable italic">
+              <p className="text-base text-[#F8FAFC] leading-relaxed text-secondary-readable">
                 "{getLocalized(profileData.careerObjective)}"
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
-                <span className="inline-flex items-center gap-1.5 text-xs text-secondary-readable font-medium">
+                <span className="inline-flex items-center gap-1.5 text-sm text-secondary-readable">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#38BDF8]" />
                   <span>{t('about.highlight1')}</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-xs text-secondary-readable font-medium">
+                <span className="inline-flex items-center gap-1.5 text-sm text-secondary-readable">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#38BDF8]" />
                   <span>{t('about.highlight2')}</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-xs text-secondary-readable font-medium">
+                <span className="inline-flex items-center gap-1.5 text-sm text-secondary-readable">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#38BDF8]" />
                   <span>{t('about.highlight3')}</span>
                 </span>
@@ -73,15 +73,15 @@ export default function About() {
                 {profileData.languages.map((lang, index) => (
                   <div
                     key={lang.tag || index}
-                    className="flex items-center justify-between py-2 border-b border-[#272A33]/20"
+                    className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2.5 border-b border-[#272A33]/20"
                   >
                     <div className="flex items-center gap-2.5">
-                      <span className="text-xs font-bold text-[#8B5CF6] uppercase tracking-wider">{lang.tag}</span>
-                      <span className="text-sm font-bold text-white text-secondary-readable">
+                      <span className="w-7 text-xs font-bold text-[#A78BFA]">{lang.tag}</span>
+                      <span className="text-base font-medium text-secondary-readable">
                         {getLocalized(lang.language)}
                       </span>
                     </div>
-                    <span className="text-xs text-muted-readable font-medium">
+                    <span className="text-sm text-muted-readable">
                       {getLocalized(lang.level)}
                     </span>
                   </div>
@@ -93,11 +93,11 @@ export default function About() {
             <div className="pt-4 border-t border-[#272A33]/40 flex items-start gap-3.5">
               <Quote className="w-5 h-5 text-[#8B5CF6] shrink-0 mt-0.5" />
               <div>
-                <span className="text-xs text-[#8B5CF6] uppercase tracking-wider block font-bold mb-0.5">
+                <span className="text-sm text-[#A78BFA] block font-semibold mb-0.5">
                   {t('about.mottoLabel')}
                 </span>
                 <h4 className="text-base font-bold text-white text-title-readable">"Never Stop Learning"</h4>
-                <p className="text-xs text-muted-readable font-medium mt-1 leading-relaxed">
+                <p className="text-sm text-muted-readable mt-1 leading-relaxed">
                   {t('about.mottoSub')}
                 </p>
               </div>

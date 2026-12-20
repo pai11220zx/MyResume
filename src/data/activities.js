@@ -13,7 +13,9 @@ export const activitiesData = [
       th: "ได้รับรางวัลชนะเลิศจากการแข่งขันนำเสนอไอเดียนวัตกรรม Pitching Day เวทีแห่งไอเดียสู่การเปลี่ยนแปลงอนาคต",
       en: "Won 1st place in the software and innovation idea pitching competition at CS Future Innovators Pitching Day."
     },
-    image: "/projects/certificate/certificateWeb.jpg"
+    image: "/projects/certificate/certificateWeb.jpg",
+    imageWidth: 3160,
+    imageHeight: 1854
   }
 ];
 
