@@ -26,6 +26,16 @@ export const profileData = {
     th: "มหาวิทยาลัยราชภัฏเพชรบุรี, ประเทศไทย",
     en: "Phetchaburi Rajabhat University (PBRU), Thailand"
   },
+  photo: {
+    src: "/images/profile/profile-800.webp",
+    srcSet: "/images/profile/profile-400.webp 400w, /images/profile/profile-800.webp 800w",
+    width: 800,
+    height: 1000,
+    alt: {
+      th: "รูปโปรไฟล์ของ ปุรเชษฐ์ อบรม",
+      en: "Portrait of Purachet Aoborm"
+    }
+  },
   resumeUrl: "/resume/Resume_purachet.pdf",
   languages: [
     {
