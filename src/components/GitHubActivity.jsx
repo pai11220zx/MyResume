@@ -24,7 +24,7 @@ export default function GitHubActivity() {
       tags: ["React 18", "TypeScript", "Node.js", "VS Code API"],
       language: "TypeScript",
       langColor: "#3178C6",
-      url: "https://github.com/664244132"
+      url: "https://github.com/pai11220zx"
     },
     {
       name: "CaDaCooked-Unity3D",
@@ -39,7 +39,7 @@ export default function GitHubActivity() {
       tags: ["Unity 6", "C#", "URP", "FSM Architecture"],
       language: "C#",
       langColor: "#178600",
-      url: "https://github.com/664244132"
+      url: "https://github.com/pai11220zx"
     },
     {
       name: "SmartPort-AI",
@@ -54,7 +54,7 @@ export default function GitHubActivity() {
       tags: ["PHP 8", "MySQL", "Quantitative AI", "Chart.js"],
       language: "PHP",
       langColor: "#4F5D95",
-      url: "https://github.com/664244132"
+      url: "https://github.com/pai11220zx"
     },
     {
       name: "MyResume-Portfolio",
@@ -69,7 +69,7 @@ export default function GitHubActivity() {
       tags: ["React 18", "WebGL (ogl)", "Tailwind CSS", "Supabase"],
       language: "JavaScript",
       langColor: "#F7DF1E",
-      url: "https://github.com/664244132"
+      url: "https://github.com/pai11220zx/MyResume"
     }
   ];
 
@@ -120,7 +120,7 @@ export default function GitHubActivity() {
                 <div>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <h3 className="text-xl font-bold text-white text-title-readable">Purachet Aoborm</h3>
-                    <Badge variant="accent" size="sm">@664244132</Badge>
+                    <Badge variant="accent" size="sm">@pai11220zx</Badge>
                   </div>
                   <p className="text-sm sm:text-base text-secondary-readable mt-1">
                     {language === 'en' ? 'Computer Science & Software Developer | PBRU' : 'นักศึกษาวิทยาการคอมพิวเตอร์ & ผู้พัฒนาซอฟต์แวร์ | มรภ.เพชรบุรี'}

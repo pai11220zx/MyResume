@@ -21,7 +21,7 @@ export const profileData = {
     en: "Looking for an Automation / Software Developer Internship to improve programming and automated systems skills."
   },
   phone: "095-882-9113",
-  email: "664244132@mail.pbru.ac.th",
+  email: "brq11220@gmail.com",
   location: {
     th: "มหาวิทยาลัยราชภัฏเพชรบุรี, ประเทศไทย",
     en: "Phetchaburi Rajabhat University (PBRU), Thailand"
@@ -55,9 +55,9 @@ export const profileData = {
     }
   ],
   socialLinks: {
-    github: "https://github.com/664244132",
+    github: "https://github.com/pai11220zx",
     linkedin: "https://linkedin.com",
-    email: "mailto:664244132@mail.pbru.ac.th",
+    email: "mailto:brq11220@gmail.com",
     phone: "tel:0958829113"
   },
   highlights: {
